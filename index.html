@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Absen OSIS</title>
+</head>
+<body>
+
+<h2>Form Absen OSIS</h2>
+
+<input type="text" id="nama" placeholder="Nama"><br><br>
+<input type="text" id="kelas" placeholder="Kelas"><br><br>
+<input type="file" id="foto"><br><br>
+
+<button onclick="kirim()">Absen</button>
+
+<br><br>
+<img id="preview" width="200">
+
+<script>
+function kirim() {
+  var nama = document.getElementById("nama").value;
+  var kelas = document.getElementById("kelas").value;
+  var file = document.getElementById("foto").files[0];
+
+  var reader = new FileReader();
+
+  reader.onload = function() {
+    var base64 = reader.result.split(",")[1];
+
+    fetch("https://script.google.com/macros/s/AKfycbwtwbQfqeuxu-XMIVf6ieR3SYimjPg9ekq4eBnUxcNsPw_QHSbma4qGjdcg5YXUF-JvUw/exec", {
+      method: "POST",
+      body: new URLSearchParams({
+        nama: nama,
+        kelas: kelas,
+        file: base64
+      })
+    })
+    .then(res => res.text())
+    .then(res => {
+      alert("Absen berhasil!");
+      document.getElementById("preview").src = reader.result;
+    });
+  };
+
+  reader.readAsDataURL(file);
+}
+</script>
+
+</body>
+</html>
